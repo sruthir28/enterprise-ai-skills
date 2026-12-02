@@ -360,7 +360,7 @@ def add_waterfall(
         elif k == "total":
             bases.append(0)
             visibles["total"][-1] = v
-            # leave running as-is (sanity check could compare to v)
+            running = v
         else:
             raise ValueError(f"Unknown kind: {k!r}")
 
