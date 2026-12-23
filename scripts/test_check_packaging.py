@@ -64,6 +64,12 @@ class SkillTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("description", errors[0])
 
+    def test_multiline_description_is_reported(self):
+        write(self.root, "skills/a/SKILL.md", "---\nname: a\ndescription: >\n  first part\n  second part\n---\n")
+        errors = cp.check_skills(self.root / "skills")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("one line", errors[0])
+
     def test_name_must_match_folder(self):
         write(self.root, "skills/a/SKILL.md", skill_md("b"))
         errors = cp.check_skills(self.root / "skills")
@@ -112,6 +118,15 @@ class RepoTests(unittest.TestCase):
         errors = cp.check_slug(self.root)
         self.assertEqual(len(errors), 1)
         self.assertIn("owner2", errors[0])
+
+    def test_missing_version_reported(self):
+        write(self.root, "gemini-extension.json", json.dumps({"name": NAME}))
+        errors = cp.check_manifests(self.root)
+        self.assertTrue(any("gemini-extension.json" in e and "version" in e for e in errors), errors)
+        write(self.root, "gemini-extension.json", json.dumps({"name": NAME, "version": "1.0.0"}))
+        write(self.root, "plugin.json", json.dumps({"$schema": SCHEMA_URL, "name": NAME}))
+        errors = cp.check_manifests(self.root)
+        self.assertTrue(any("plugin.json" in e and "version" in e for e in errors), errors)
 
     def test_link_with_fragment_and_folder_ok(self):
         write(self.root, "skills/beta/SKILL.md", skill_md("beta"))

@@ -30,6 +30,7 @@ MANIFESTS = (
 )
 OPTIONAL_MANIFESTS = (".claude-plugin/plugin.json",)
 SKIPPED_DIRS = {"docs", "node_modules"}  # folders whose markdown files are not checked
+BLOCK_MARKERS = {">", "|", ">-", "|-", ">+", "|+"}  # YAML multi-line value markers
 SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BOM = chr(0xFEFF)  # byte-order mark: an invisible character some editors put first
 
@@ -76,7 +77,9 @@ def check_skills(skills_dir: Path) -> list[str]:
         if len(name) > 64 or not SKILL_NAME.match(name):
             errors.append(f"{folder.name}: name '{name}' must be lowercase letters, digits and single hyphens (max 64)")
         description = meta.get("description", "")
-        if not 1 <= len(description) <= 1024:
+        if description in BLOCK_MARKERS:
+            errors.append(f"{folder.name}: description must be written on one line, not as a '{description}' block")
+        elif not 1 <= len(description) <= 1024:
             errors.append(f"{folder.name}: description has {len(description)} characters, must be 1 to 1024")
     return errors
 
@@ -116,6 +119,10 @@ def check_manifests(root: Path) -> list[str]:
             loaded[rel] = data
     if "plugin.json" in loaded:
         errors += check_plugin_fields(loaded["plugin.json"])
+    # The standard makes version optional. This repo requires it in both files, so clients see updates.
+    for rel in ("plugin.json", "gemini-extension.json"):
+        if rel in loaded and "version" not in loaded[rel]:
+            errors.append(f"{rel}: required field 'version' is missing")
     names = {rel: d.get("name") for rel, d in loaded.items()}
     for rel, d in loaded.items():
         for entry in d.get("plugins", []):
