@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "enterprise-ai-skills",
+  "displayName": "Enterprise AI Skills",
+  "version": "1.0.0",
+  "description": "16 consulting frameworks as agent skills: issue trees, hypothesis trees, decision memos, storylines, McKinsey-style charts and a four-agent deck pipeline.",
+  "author": {
+    "name": "Sruthi Reddy"
+  },
+  "homepage": "https://github.com/sruthir28/enterprise-ai-skills",
+  "repository": "https://github.com/sruthir28/enterprise-ai-skills",
+  "license": "MIT",
+  "keywords": [
+    "consulting",
+    "strategy",
+    "mckinsey",
+    "frameworks",
+    "memo",
+    "slides"
+  ]
+}

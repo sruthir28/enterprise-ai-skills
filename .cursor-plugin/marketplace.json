@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-ai-skills",
+  "description": "16 consulting frameworks as agent skills: issue trees, hypothesis trees, decision memos, storylines, McKinsey-style charts and a four-agent deck pipeline.",
+  "owner": {
+    "name": "Sruthi Reddy"
+  },
+  "plugins": [
+    {
+      "name": "enterprise-ai-skills",
+      "source": "./",
+      "description": "16 consulting frameworks as agent skills: issue trees, hypothesis trees, decision memos, storylines, McKinsey-style charts and a four-agent deck pipeline."
+    }
+  ]
+}
