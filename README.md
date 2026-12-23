@@ -1,6 +1,6 @@
 # Enterprise AI Skills
 
-**13 consulting frameworks from a former McKinsey consultant, packaged as drop-in Claude skills.** Issue trees, decision memos, McKinsey-style charts, full deck pipelines — the stuff strategists, PMs, and ops leaders run anyway, now executable in one prompt.
+**16 consulting frameworks from a former McKinsey consultant, packaged as drop-in agent skills.** Issue trees, decision memos, McKinsey-style charts, full deck pipelines — the stuff strategists, PMs, and ops leaders run anyway, now executable in one prompt.
 
 ![Worked example: which sport should I pick up?](assets/hero.gif)
 
@@ -44,15 +44,23 @@ What one of the data slides looks like:
 
 ## Install
 
-- **Claude Code:** clone this repo — skills auto-load when you work in the directory.
-- **Claude.ai:** download the `.skill` file for any skill → Settings → Skills → Add Skill.
-- **Any LLM:** copy the contents of `SKILL.md` into your conversation as context.
+Add this repo as a plugin marketplace (a catalog that your tool can add by repo name). You do not need to clone it.
 
-```bash
-git clone https://github.com/sruthir28/enterprise-ai-skills.git
-```
+| Tool | Command or steps |
+|---|---|
+| **Claude Code** | `/plugin marketplace add sruthir28/enterprise-ai-skills`, then `/plugin install enterprise-ai-skills@enterprise-ai-skills`. In one step, on Claude Code 2.1.275 or later: `/plugin install enterprise-ai-skills --marketplace sruthir28/enterprise-ai-skills` |
+| **claude.ai, Claude Desktop** | Customize → Plugins → Add → Add marketplace → `sruthir28/enterprise-ai-skills` |
+| **Codex** | `codex plugin marketplace add sruthir28/enterprise-ai-skills`, then type `/plugins` inside `codex` |
+| **ChatGPT desktop app** | Add this repo's marketplace file as a local marketplace. This needs a local copy of the repo and works in the desktop app only. |
+| **GitHub Copilot** | `copilot plugin install sruthir28/enterprise-ai-skills` |
+| **Cursor** | Customize → From GitHub Repository → `sruthir28/enterprise-ai-skills` |
+| **Gemini CLI** | `gemini extensions install https://github.com/sruthir28/enterprise-ai-skills` |
+| **OpenCode and about 70 other agents** | `npx skills add sruthir28/enterprise-ai-skills -a opencode` (replace `opencode` with your agent) |
+| **Any other LLM** | Copy the contents of a `skills/<name>/SKILL.md` file into your conversation as context. |
 
-No dependencies beyond Claude itself. The deck pipeline (`deck-pipeline` + `mckinsey-charts`) requires Python 3.9+ and `python-pptx` if you want to generate `.pptx` files locally — see [`examples/which-sport-to-pick-up/build.py`](examples/which-sport-to-pick-up/build.py).
+**Tested:** Claude Code (`claude plugin validate`, then a clean install whose copy holds all 16 skills) and the `skills` CLI (it lists all 16 skills). The other rows follow each tool's own documentation and are not tested yet.
+
+`deck-pipeline` also uses `mckinsey-charts` and `mckinsey-critic`, so install the whole plugin. Generating `.pptx` files locally needs Python 3.9+ and `python-pptx` — see [`examples/which-sport-to-pick-up/build.py`](examples/which-sport-to-pick-up/build.py).
 
 ---
 
@@ -118,7 +126,7 @@ Most real work uses 2–3 of these together. Some common stacks:
 
 ## What this is, and isn't
 
-**Is:** a library of 13 prompts-with-structure that turn a fuzzy strategic ask into a decision-shaped artifact. Each skill encodes a specific consulting move (MECE decomposition, Day-1 hypothesis, pyramid principle, etc.) so Claude doesn't reinvent the structure every time.
+**Is:** a library of 16 prompts-with-structure that turn a fuzzy strategic ask into a decision-shaped artifact. Each skill encodes a specific consulting move (MECE decomposition, Day-1 hypothesis, pyramid principle, etc.) so Claude doesn't reinvent the structure every time.
 
 **Isn't:** a chatbot, a UI, or generic "AI for work" prompts. There's no model fine-tuning. The skills work because the structure is right, not because the model is special.
 
