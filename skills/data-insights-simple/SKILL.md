@@ -35,7 +35,7 @@ Clean 3-tab Excel file:
 
 ## Usage
 
-> **Install note:** Run the command below from the folder that holds this `SKILL.md`, so that `scripts/analyze_data.py` is found.
+> **Install note:** Stay in your own project folder, so your input path works and the report is saved next to your data. Call the script by its full path: `python <folder that holds this SKILL.md>/scripts/analyze_data.py your_file.csv`.
 > Needs Python 3 with `pandas`, `numpy` and `openpyxl` (`pip install pandas numpy openpyxl`).
 
 ```bash
