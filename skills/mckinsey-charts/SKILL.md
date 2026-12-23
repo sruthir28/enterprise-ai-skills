@@ -25,6 +25,9 @@ Drop-in chart builders for python-pptx. Charts are inserted as **native PowerPoi
 
 ## How to use
 
+> **Install note:** Stay in your own project folder, so saved decks land there and not inside the installed plugin. Before `from charts import ...`, add the folder that holds this `SKILL.md` (it contains `charts.py`) to the import path: `sys.path.insert(0, "<folder that holds this SKILL.md>")`.
+> Needs Python 3.9+ and `python-pptx` (`pip install python-pptx`).
+
 ```python
 from pptx import Presentation
 from pptx.util import Inches
