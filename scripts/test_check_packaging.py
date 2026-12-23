@@ -123,6 +123,13 @@ class RepoTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("missing", errors[0])
 
+    def test_links_checked_in_examples_and_other_markdown(self):
+        write(self.root, "examples/demo/01.md", "[x](../../skills/missing/SKILL.md)\n")
+        write(self.root, "docs/plan.md", "[ignored](nowhere.md)\n")
+        errors = cp.check_links(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("examples/demo/01.md", errors[0])
+
     def test_readme_missing_skill_reported(self):
         write(self.root, "skills/beta/SKILL.md", skill_md("beta"))
         errors = cp.check_readme_lists_skills(self.root)

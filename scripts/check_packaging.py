@@ -29,6 +29,7 @@ MANIFESTS = (
     "gemini-extension.json",
 )
 OPTIONAL_MANIFESTS = (".claude-plugin/plugin.json",)
+SKIPPED_DIRS = {"docs", "node_modules"}  # folders whose markdown files are not checked
 SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BOM = chr(0xFEFF)  # byte-order mark: an invisible character some editors put first
 
@@ -146,8 +147,11 @@ def check_slug(root: Path) -> list[str]:
 
 
 def check_links(root: Path) -> list[str]:
-    """Relative markdown links in README.md and every SKILL.md must resolve."""
-    files = [root / "README.md"] + sorted((root / "skills").glob("*/SKILL.md"))
+    """Relative markdown links in every .md file (except docs/ and hidden folders) must resolve."""
+    files = sorted(
+        p for p in root.rglob("*.md")
+        if not any(part.startswith(".") or part in SKIPPED_DIRS for part in p.relative_to(root).parts[:-1])
+    )
     errors: list[str] = []
     for path in files:
         if not path.is_file():

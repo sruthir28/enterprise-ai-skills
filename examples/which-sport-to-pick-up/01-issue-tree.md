@@ -1,6 +1,6 @@
 # Issue Tree: Which sport should I pick up?
 
-Built with the [issue-tree-builder](../../issue-tree-builder/SKILL.md) skill.
+Built with the [issue-tree-builder](../../skills/issue-tree-builder/SKILL.md) skill.
 
 ---
 
