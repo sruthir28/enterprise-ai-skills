@@ -23,7 +23,7 @@ Combines [Claude Skills](../README.md) with Gamma's AI design platform to create
 2. **Python 3.7+** installed
 
 3. **Claude Skills** (optional but recommended)
-   - Install [storyline-builder](../storyline-builder/), [issue-tree-builder](../issue-tree-builder/), [scpr-framework](../scpr-framework/)
+   - Install [storyline-builder](../skills/storyline-builder/), [issue-tree-builder](../skills/issue-tree-builder/), [scpr-framework](../skills/scpr-framework/)
 
 ### Installation
 
@@ -199,9 +199,9 @@ Three growth opportunities identified: [opp 1], [opp 2], [opp 3]
 
 This tool works seamlessly with:
 
-1. **[storyline-builder](../storyline-builder/)** - Create McKinsey-style storylines
-2. **[issue-tree-builder](../issue-tree-builder/)** - Structure problem analysis
-3. **[scpr-framework](../scpr-framework/)** - Build executive communications
+1. **[storyline-builder](../skills/storyline-builder/)** - Create McKinsey-style storylines
+2. **[issue-tree-builder](../skills/issue-tree-builder/)** - Structure problem analysis
+3. **[scpr-framework](../skills/scpr-framework/)** - Build executive communications
 
 **Example workflow:**
 ```
