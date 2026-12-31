@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=block">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#14121f;font-family:Archivo,sans-serif;color:#14121f}
+section{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+section>*,.abs{position:absolute}
+h1{left:110px;top:96px;font-size:138px;font-weight:850;font-stretch:112%;letter-spacing:-.045em;line-height:.9;white-space:nowrap}
+svg{overflow:visible}
+.node{background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:750;font-size:38px;line-height:1.05;padding:0 18px}
+.dark{background:#14121f;color:#fff}.hit{background:#ff6b4a}
+.sheet{background:#fff;border-radius:10px;box-shadow:0 40px 90px #0004}
+.dot{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:40px;color:#14121f}
+.lab{font-size:36px;font-weight:700;white-space:nowrap}
+</style></head><body><script>
+const INK='#14121f',W='#fff';
+const el=(cls,x,y,w,h,html,t,fx='up',st='')=>`<div class="abs ${cls}" data-t="${t}" data-fx="${fx}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}">${html}</div>`;
+const line=(x1,y1,x2,y2,t,c=INK)=>{const m=(x1+x2)/2;return `<path data-t="${t}" data-fx="draw" pathLength="1" stroke-dasharray="1" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="7"/>`};
+const h=(t,c=INK)=>`<h1 data-t=".1" data-fx="slam" style="color:${c}">${t}</h1>`;
+const Q='Should we build or buy an AI help assistant?';
+// ---- issue tree
+const B=[['Speed',400,[['6 weeks to buy',340,1],['9 months to build',460]]],['Cost',650,[['$380K to buy',590,1],['$620K to build',710]]],['Control',900,[['Vendor decides',840],['We decide',960,1]]]];
+let tl='',tn=el('node dark',110,570,400,170,'Build or buy?',.35,'pop','font-size:54px');
+B.forEach(([n,y,ls],i)=>{const t=.7+i*.22;tl+=line(510,655,700,y,t);tn+=el('node',700,y-60,330,120,n,t+.15,'pop','font-size:50px');
+ ls.forEach(([s,ly,hit],j)=>{const u=1.4+i*.2+j*.1;tl+=line(1030,y,1210,ly,u);tn+=el('node '+(hit?'dark':''),1210,ly-47,600,94,s,u+.12,'pop','font-size:44px')})});
+const tree=h('Break it down.')+`<svg width="1920" height="1080" style="left:0;top:0">${tl}</svg>`+tn;
+// ---- stakeholder map
+const P=[['CFO',1510,330,'#ffc629',110],['CTO',1180,400,'#ff6b4a',110],['Support lead',1560,650,'#12b886',90],['Legal',1010,690,'#c9c7d4',80],['Sales',1270,800,'#c9c7d4',80]];
+const map=h('Read<br>the room.',W)+el('',870,110,940,840,'',.3,'fade','border-left:7px solid #fff;border-bottom:7px solid #fff')
+ +el('',1340,110,470,420,'',.6,'fade','background:#ffffff24;border-radius:0 30px 0 0')
+ +el('lab',870,975,940,50,'More interest →',.5,'fade','color:#fff;text-align:right')+el('lab',890,46,300,50,'More power ↑',.5,'fade','color:#fff')
+ +P.map(([n,x,y,c,r],i)=>el('dot',x-r,y-r,2*r,2*r,n.replace(' ','<br>'),.8+i*.18,'pop',`background:${c};line-height:1;text-align:center;font-size:${r>100?56:36}px`)).join('')
+ +el('',110,560,600,300,'<div style="font-size:64px;font-weight:800;line-height:1.02;letter-spacing:-.03em">CFO says yes.<br>CTO isn’t sure.</div><div style="font-size:42px;font-weight:600;margin-top:26px">See the CTO first.</div>',2,'up','color:#fff');
+// ---- memo
+const bar=(w,y,t)=>el('',70,y,w,16,'',t,'grow','background:#dcdbe4;border-radius:8px');
+const memo=h('Make<br>the call.')+el('',110,560,640,400,'<div style="font-size:64px;font-weight:800;line-height:1.05;letter-spacing:-.03em">One page.<br>One answer.<br>One ask.</div>',.7)
+ +`<div class="sheet" data-t=".3" data-fx="paper" style="left:990px;top:90px;width:760px;height:930px">`
+ +el('',70,70,620,200,'Buy it.<br>Live in six weeks.',.7,'up','font-size:72px;font-weight:850;letter-spacing:-.04em;line-height:1')
+ +[['Why now','40% of tickets are repeats'],['Why this','Fastest and cheapest'],['Runner-up','Mix both, if control matters more'],['Biggest risk','Wrong answers: start with 20 topics']].map(([a,b],i)=>el('',70,275+i*112,620,100,`<div style="font-size:28px;font-weight:600;color:#5a5768">${a}</div><div style="font-size:36px;font-weight:750;line-height:1.1;white-space:nowrap">${b}</div>`,1+i*.18)).join('')
+ +el('',70,755,620,120,'Approve $380K by Friday',2,'pop','background:#ff6b4a;border-radius:18px;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center')+'</div>';
+// ---- prioritise
+const R=[['Refunds',4000],['Order status',2600],['Returns',1500],['Small talk',200]];
+const rank=h('Rank what’s first.')+el('lab',1500,150,280,50,'RICE score',.5,'fade','text-align:right;font-size:44px')+R.map(([n,v],i)=>{const y=330+i*168,w=Math.max(v/4000*1330,30),t=.5+i*.2;return el('lab',110,y+38,330,60,n,t,'fade','font-size:50px;font-weight:800')+el('',450,y,w,132,'',t,'grow',`background:${i?INK:W};border-radius:18px`)+el('',450+(v>1000?w-250:w+24),y+30,220,72,v.toLocaleString('en-US'),t+.45,'fade',`font-size:60px;font-weight:850;text-align:${v>1000?'right':'left'};color:${v>1000&&i?W:INK}`)}).join('');
+// ---- deck
+const slide=(x,y,r,t,html)=>`<div class="sheet" data-t="${t}" data-fx="paper" data-r="${r}" style="left:${x}px;top:${y}px;width:560px;height:350px;overflow:hidden"><div class="abs" style="width:900px;height:562px;transform:scale(.6222);transform-origin:0 0">${html}</div></div>`;
+const T=(s,c=INK)=>`<div class="abs" style="left:44px;top:36px;width:800px;font-size:50px;font-weight:850;letter-spacing:-.035em;line-height:1;color:${c}">${s}</div>`;
+const cols=[['Build',620,'#c9c7d4'],['Mix',460,'#c9c7d4'],['Buy',380,'#2f46ff']].map(([n,v,c],i)=>`<div class="abs" style="left:${120+i*240}px;bottom:70px;width:180px;height:${v*.4}px;background:${c}"></div><div class="abs" style="left:${120+i*240}px;bottom:18px;width:180px;text-align:center;font-size:32px;font-weight:700">${n}</div><div class="abs" style="left:${120+i*240}px;bottom:${78+v*.4}px;width:180px;text-align:center;font-size:36px;font-weight:850">$${v}K</div>`).join('');
+const deck=h('Present it.',W)
+ +slide(110,400,-4,.35,T('Tickets are up 30%. The team isn’t.')+`<svg style="left:44px;top:170px;position:absolute" width="800" height="290"><path d="M0 250L160 225L320 180L480 130L640 80L800 20" fill="none" stroke="#ff6b4a" stroke-width="16"/><path d="M0 250H800" stroke="#c9c7d4" stroke-width="10"/></svg>`)
+ +slide(690,360,1,.7,T('Buying costs $240K less than building')+cols)
+ +slide(1270,400,5,1.05,`<div class="abs" style="inset:0;background:${INK}"></div><div class="abs" style="left:54px;top:130px;font-size:130px;font-weight:850;letter-spacing:-.045em;color:#ffc629;line-height:.9">Buy it.</div><div class="abs" style="left:58px;top:290px;font-size:48px;font-weight:650;color:#fff;line-height:1.15">Live in six weeks.<br>Decide by Friday.</div>`)
+ +el('lab',110,880,900,50,'Real PowerPoint. Edit every chart.',1.7,'fade','color:#fff;font-size:60px;font-weight:800');
+const SC=[ // bg, seconds, html
+ [INK,3,`<div class="abs" data-t=".1" data-fx="pop" style="left:210px;top:300px;width:1500px;height:380px;background:#fff;border-radius:70px 70px 70px 14px"></div><div class="abs" id="type" style="left:300px;top:372px;width:1330px;font-size:112px;font-weight:800;letter-spacing:-.04em;line-height:1.05"></div>`+el('lab',210,760,900,50,'One messy question.',1.9,'fade','color:#fff;font-size:56px')],
+ ['#ffc629',3.5,tree],['#2f46ff',3.5,map],['#12b886',4,memo],['#ff6b4a',3,rank],['#7a3cff',3.5,deck],
+ [INK,3.5,el('',110,250,1700,400,'McKinsey thinking<br>you can see.',.1,'slam','color:#fff;font-size:176px;white-space:nowrap;font-weight:850;font-stretch:112%;letter-spacing:-.05em;line-height:.95')
+  +el('',110,700,1700,70,'16 free skills for Claude',.7,'up','color:#ffc629;font-size:64px;font-weight:800')+el('',110,800,1700,60,'github.com/sruthir28/enterprise-ai-skills',1,'up','color:#fff;font-size:46px;font-weight:600')+el('',110,985,1700,40,'Made-up example data',1.2,'fade','color:#aaa7ba;font-size:28px;font-weight:500')]];
+document.body.insertAdjacentHTML('beforeend',SC.map(([c,,x])=>`<section style="background:${c}">${x}</section>`).join(''));
+const sec=[...document.querySelectorAll('section')],A=sec.map(s=>[...s.querySelectorAll('[data-t]')]);
+const X=.3,cl=v=>Math.max(0,Math.min(1,v)),out=p=>1-(1-p)**4,back=p=>1+2.2*(p-1)**3+1.2*(p-1)**2;
+window.TOTAL=SC.reduce((a,s)=>a+s[1],0);
+window.render=T=>{let t0=0;sec.forEach((s,i)=>{const d=SC[i][1],t=T-t0,on=t>=0&&t<d+X;s.style.visibility=on?'visible':'hidden';
+ if(on){const k=(1-out(cl(t/X)))*100;s.style.clipPath=i&&t<X?`inset(${[`${k}% 0 0 0`,`0 0 0 ${k}%`,`0 0 ${k}% 0`,`0 ${k}% 0 0`][i%4]})`:'none';s.style.transform=`scale(${1+.03*cl(t/d)+(i&&t<.35?.06*(1-t/.35):0)})`;
+ A[i].forEach(e=>{const p=cl((t-e.dataset.t*.8-(i?.08:0))/.4),f=e.dataset.fx,q=out(p);
+  if(f==='draw'){e.style.strokeDashoffset=1-q;e.style.opacity=p?1:0;return}
+  e.style.opacity=f==='grow'?(p?1:0):cl(p*2.5);
+  if(f==='up')e.style.transform=`translateY(${(1-q)*70}px)`;
+  if(f==='slam'){e.style.transformOrigin='0 50%';e.style.transform=`scale(${1+(1-out(cl(p*1.4)))*.9})`}
+  if(f==='pop')e.style.transform=`scale(${p?Math.max(0,back(p)):0})`;
+  if(f==='grow'){e.style.transformOrigin='0 50%';e.style.transform=`scaleX(${q})`}
+  if(f==='paper')e.style.transform=`translateY(${(1-q)*700}px) rotate(${(e.dataset.r??2)*1+(1-q)*8}deg)`;});
+ if(!i)document.getElementById('type').textContent=Q.slice(0,Math.round(cl((t-.35)/1.35)*Q.length))}
+ t0+=d})};
+render(0);
+</script></body></html>
