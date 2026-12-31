@@ -10,3 +10,7 @@ skills/mckinsey-charts/test_output.pptx
 
 # GIF source frames — only the assembled hero.gif is tracked
 assets/_gif_frames/
+
+# film build files
+assets/film/frames/
+assets/film/beat.wav

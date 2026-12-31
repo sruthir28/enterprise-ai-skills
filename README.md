@@ -2,9 +2,30 @@
 
 **Bring a messy decision. Leave with something you can send.** 16 consulting frameworks from a former McKinsey consultant, as skills for Claude and other AI tools.
 
-![Worked example: which sport should I pick up?](assets/hero.gif)
+[![One question becomes an issue tree, a stakeholder map, a memo, a ranking and a deck](assets/skills.gif)](assets/skills.mp4)
 
-*One question, four skills, one editable deck. Numbers are illustrative. [See the full example](examples/which-sport-to-pick-up/) or [scan the frames](assets/storyboard.png).*
+*Made-up example, styled for the film. Charts and decks come out as real PowerPoint. Most other skills reply in text today. [Watch with sound](assets/skills.mp4).*
+
+## Pick a skill
+
+<p>
+<a href="skills/issue-tree-builder/SKILL.md"><img src="assets/cards/issue-tree-builder.png" width="24%" alt="Issue Tree: Break a messy problem down."></a>
+<a href="skills/hypothesis-tree/SKILL.md"><img src="assets/cards/hypothesis-tree.png" width="24%" alt="Hypothesis Tree: Bet on an answer. Test it."></a>
+<a href="skills/scpr-framework/SKILL.md"><img src="assets/cards/scpr-framework.png" width="24%" alt="SCPR Story: Make your case in four beats."></a>
+<a href="skills/synthesis/SKILL.md"><img src="assets/cards/synthesis.png" width="24%" alt="Synthesis: Turn messy notes into three insights."></a>
+<a href="skills/prioritization/SKILL.md"><img src="assets/cards/prioritization.png" width="24%" alt="Prioritize: Rank what comes first."></a>
+<a href="skills/ai-use-case-scorer/SKILL.md"><img src="assets/cards/ai-use-case-scorer.png" width="24%" alt="AI Use Cases: Find the AI ideas worth doing."></a>
+<a href="skills/data-insights-simple/SKILL.md"><img src="assets/cards/data-insights-simple.png" width="24%" alt="Data Insights: Seven answers from any spreadsheet."></a>
+<a href="skills/decision-memo-builder/SKILL.md"><img src="assets/cards/decision-memo-builder.png" width="24%" alt="Decision Memo: Get a yes or no."></a>
+<a href="skills/top-down-memo/SKILL.md"><img src="assets/cards/top-down-memo.png" width="24%" alt="Top-Down Memo: Lead with the answer."></a>
+<a href="skills/storyline-builder/SKILL.md"><img src="assets/cards/storyline-builder.png" width="24%" alt="Storyline: Every slide title makes a point."></a>
+<a href="skills/stakeholder-map/SKILL.md"><img src="assets/cards/stakeholder-map.png" width="24%" alt="Stakeholder Map: Know who to win over."></a>
+<a href="skills/meeting-prep-kit/SKILL.md"><img src="assets/cards/meeting-prep-kit.png" width="24%" alt="Meeting Prep: Walk in ready."></a>
+<a href="skills/workshop-designer/SKILL.md"><img src="assets/cards/workshop-designer.png" width="24%" alt="Workshop Designer: Leave with a decision."></a>
+<a href="skills/mckinsey-charts/SKILL.md"><img src="assets/cards/mckinsey-charts.png" width="24%" alt="McKinsey Charts: PowerPoint charts you can edit."></a>
+<a href="skills/deck-pipeline/SKILL.md"><img src="assets/cards/deck-pipeline.png" width="24%" alt="Deck Pipeline: From storyline to finished deck."></a>
+<a href="skills/mckinsey-critic/SKILL.md"><img src="assets/cards/mckinsey-critic.png" width="24%" alt="McKinsey Critic: Tough feedback before they see it."></a>
+</p>
 
 ## Install
 
@@ -41,18 +62,8 @@ In Claude Code:
 Write me a one-page decision memo: should we build this in-house or buy it?
 ```
 
-## Start with these
-
-| You need to | Use |
-|---|---|
-| Get a yes or no | [Decision Memo Builder](skills/decision-memo-builder/SKILL.md) |
-| Break down a messy problem | [Issue Tree Builder](skills/issue-tree-builder/SKILL.md) |
-| Choose what comes first | [Prioritization](skills/prioritization/SKILL.md) |
-| Win over the room | [Stakeholder Map](skills/stakeholder-map/SKILL.md) |
-| Get tough feedback before you send | [McKinsey Critic](skills/mckinsey-critic/SKILL.md) |
-
 <details>
-<summary><b>See all 16 skills</b></summary>
+<summary><b>What each skill does, in detail</b></summary>
 
 ### Thinking
 The McKinsey muscle — frame the problem, commit to an answer, pull the "so what" out of messy inputs.
@@ -108,7 +119,7 @@ Most real work uses 2–3 of these together. Some common stacks:
 - **Customer research → memo:** Synthesis → Top-Down Memo (or Decision Memo) → McKinsey Critic
 - **Strategic question → recommendation:** Issue Tree → Hypothesis Tree → run the tests → Decision Memo
 - **Big decision with politics:** Stakeholder Map → Decision Memo → Meeting Prep Kit (for each 1:1)
-- **Board deck:** Issue Tree → Storyline Builder → Charts → Deck Pipeline → McKinsey Critic
+- **Board deck** ([full example](examples/which-sport-to-pick-up/)): Issue Tree → Storyline Builder → Charts → Deck Pipeline → McKinsey Critic
 - **Offsite or alignment workshop:** Workshop Designer → Meeting Prep Kit (pre-1:1s) → workshop runs → Top-Down Memo (post-send)
 
 </details>
