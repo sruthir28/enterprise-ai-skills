@@ -1,9 +1,50 @@
 ---
 name: decision-memo-builder
-description: Builds a 1-page decision memo (context → options → recommendation → risks → ask) enforcing McKinsey memo DNA — brutal brevity, SCP storyline clarity, decision-forcing output, evidence density. Use when drafting a memo for a leadership decision, a scope cut, a buy/build/partner call, a roadmap slip, or any "should we X?" moment that needs a yes/no from a specific person by a specific date.
+description: Turns a "should we X?" decision into an interactive decision board (sliders for what matters, a live recommendation, the runner-up) plus a 1-page memo that forces a yes/no. Falls back to a plain-text scorecard and memo where files can't be made. Use when drafting a memo for a leadership decision, a scope cut, a buy/build/partner call, a roadmap slip, or any choice between 2 to 4 options.
 ---
 
 # Decision Memo Builder
+
+Produces two things from one conversation:
+
+1. **A decision board** people can click: sliders for what matters, a live recommendation, the runner-up, and what would flip the answer.
+2. **A 1-page memo** that updates with the board and copies out as plain text.
+
+## Output: board or plain text
+
+**If you can create files, make the board.**
+
+1. Write the decision as JSON, in the same shape as [`examples/build-or-buy.json`](examples/build-or-buy.json).
+2. Run `python3 <folder that holds this SKILL.md>/scripts/build_board.py decision.json decision-board.html`. It lists anything missing. No packages needed.
+   Without Python, copy `assets/board-template.html` and replace `__BOARD_DATA__` with the JSON, writing every `<` as `\u003c`.
+3. Show the HTML file to the user, as an artifact or preview if you can. In chat, give only the pick, the runner-up and what would flip it.
+
+**If you can't create files, or the user wants text,** reply with this scorecard, then the memo:
+
+```
+| What matters (weight) | Option A | Option B | Option C |
+|---|---|---|---|
+| Speed (8) | 3 | 9 | 7 |
+| Control (5) | 9 | 4 | 7 |
+| Weighted score /10 | 5.3 | 7.1 | 7.0 |
+
+Pick: Option B. Runner-up: Option C.
+What would flip it: Option C wins if control rises to 6 or more.
+```
+
+Weighted score = sum of (weight × score) ÷ sum of weights.
+
+### Rules for the numbers
+- **Weights are the user's.** Ask what matters most (0 to 10). If you must guess, say so.
+- **Scores run 1 to 10, and 10 is always good.** Name criteria that way: "Low cost", not "Cost".
+- **Every score needs a reason** the reader can check. Mark estimates as estimates and never invent a source.
+- **Write the full case, risks and ask for every option,** because moving a slider can make any of them the pick.
+- **Don't tune scores to get the answer you want.** If the result is within 0.25 points, call it close.
+- Set `"illustrative": true` when the numbers are made up.
+
+---
+
+## The memo
 
 A 1-page memo that forces a decision. Not a status update. Not a brief. Not a FYI. The reader walks away knowing exactly what they are being asked to approve, by when, and why.
 
@@ -64,6 +105,7 @@ A specific yes/no request with an owner and a date.
    - What's the deadline?
    - What are the real 2–3 options, and which do you think wins?
    - What evidence do you have? (Numbers, quotes, benchmarks)
+   - What matters most in this choice, and how much? (2 to 5 criteria, 0 to 10 each)
 
 2. **Draft in Memo DNA order.** Title → Context → Complication → Options → Recommendation → Risks → Ask.
 
@@ -75,7 +117,7 @@ A specific yes/no request with an owner and a date.
 
 ---
 
-## Worked Example 1: Tooling Migration
+## Worked Example 1: Tooling Migration (illustrative)
 
 **Title**
 Switch engineering + product from Jira to Linear by 5/30
@@ -104,7 +146,7 @@ Approve Linear migration by 5/30. Priya owns migration plan; Alex cancels Jira r
 
 ---
 
-## Worked Example 2: Scope Cut
+## Worked Example 2: Scope Cut (illustrative)
 
 **Title**
 Cut AI-tagging from v2 launch — approve by EOD

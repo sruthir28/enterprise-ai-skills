@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decision board</title>
+<meta name="claude:search" content="An interactive decision board. Move sliders for what matters most and the recommendation, runner-up and one-page decision memo update live. Bold steel, black and red control-panel look. Also called a weighted decision matrix or trade-off tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0b0c0d,#f3f5f6);--soft:light-dark(#444c53,#aeb7be);--panel:light-dark(#fff,#23282d);--line:light-dark(#aab4bc,#434b52);--read:light-dark(#0b0c0d,#000);--red:light-dark(#e8251a,#ff4a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.num{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,34px)}
+p{margin:0}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.sub{color:var(--soft);margin-top:8px}
+.board{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;margin-top:24px}
+.read{background:var(--read);color:#fff;padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;gap:14px;border-radius:4px}
+.read p{color:#c9d0d5}
+.big{font-size:clamp(36px,4.6vw,62px);color:#fff}
+.score{display:flex;align-items:baseline;gap:10px;color:#c9d0d5}
+.score .num{font-size:clamp(56px,7vw,92px);color:#ff4a3d;line-height:.9;font-variant-numeric:tabular-nums}
+.runner{margin-top:auto;border-top:1px solid #4a5157;padding-top:16px}
+.runner b{color:#fff;font-size:20px;display:block}
+.strips{display:grid;gap:12px;align-content:space-between}
+.strip{background:var(--panel);padding:14px 18px 12px;border-radius:4px}
+.strip label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}
+.strip output{font-variant-numeric:tabular-nums}
+.strip small{display:block;color:var(--soft);font-size:14px}
+.strip .flip{color:var(--ink)}
+.track{position:relative;height:44px}
+.track i{position:absolute;top:4px;bottom:4px;width:3px;margin-left:-1.5px;background:var(--red);left:calc(14px + (100% - 28px)*var(--at));pointer-events:none}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;position:relative}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--fill),var(--line) 0)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--fill),var(--line) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:4px;background:var(--ink);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:4px;background:var(--ink);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button.go{background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:14px;margin-top:24px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.bar b{font-size:18px}.bar .num{font-size:28px;font-variant-numeric:tabular-nums}
+.bar div{grid-column:1/-1;height:28px;background:var(--line)}
+.bar div i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.bar.win div i{background:var(--red)}
+.grey{background:var(--panel)}
+.scores{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+fieldset{border:0;border-top:4px solid var(--ink);margin:0;padding:12px 0 0}
+fieldset.win{border-color:var(--red)}
+legend{float:left;width:100%;font:700 20px "Inter Tight",Inter,sans-serif;margin-bottom:4px}
+legend+*{clear:both}
+.cell{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cell label{font-weight:600}.cell small{color:var(--soft);font-size:14px}
+.cell input{grid-column:2;grid-row:1/3;width:72px;height:44px;font:600 18px Inter,sans-serif;text-align:center;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:4px}
+.memo{background:light-dark(#fff,#f3f5f6);color:#0b0c0d;padding:clamp(22px,5vw,64px);max-width:820px;margin:24px auto 0;border-radius:2px}
+.memo h2{border-bottom:6px solid #e8251a;padding-bottom:16px;margin-bottom:8px}
+.memo h3{font-size:18px;margin:20px 0 4px}
+.memo p,.memo li{max-width:68ch}.memo ul{margin:0;padding-left:20px}
+.memo .ask{background:#0b0c0d;color:#fff;padding:16px 18px;margin-top:24px;font-weight:600;font-size:18px;max-width:none}
+.between{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end}
+#plain{width:100%;min-height:260px;margin-top:16px;padding:14px;font:16px/1.5 Inter,sans-serif;background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+@media(max-width:640px){.board{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}.noprint{display:none}.band{padding:0}.memo{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<section class="band noprint"><div class="in">
+  <h1 id="title"></h1>
+  <p class="sub" id="meta"></p>
+  <div class="board">
+    <div class="read" aria-live="polite" id="read"></div>
+    <div class="strips" id="strips"></div>
+  </div>
+  <div class="row" style="margin-top:14px" id="presets"></div>
+</div></section>
+
+<section class="band grey noprint"><div class="in">
+  <h2>How the options compare</h2>
+  <div class="bars" id="bars"></div>
+  <h2 style="margin-top:48px">Disagree with a score? Change it.</h2>
+  <p class="sub">1 is poor and 10 is great, so a cheap option scores high on cost.</p>
+  <div class="scores" id="scores"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="between noprint">
+    <h2>Your one-page memo</h2>
+    <button class="go" id="copy">Copy as plain text</button>
+  </div>
+  <textarea id="plain" class="noprint" readonly hidden aria-label="Memo as plain text"></textarea>
+  <article class="memo" id="memo"></article>
+</div></section>
+</main>
+
+<script type="application/json" id="data">__BOARD_DATA__</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=JSON.parse($('data').textContent), C=D.criteria, O=D.options;
+const KEY='decision-board:'+D.title;
+const fresh=()=>({w:Object.fromEntries(C.map(c=>[c.id,c.weight])),s:Object.fromEntries(O.map(o=>[o.id,{...o.scores}]))});
+let S=fresh();
+const load=v=>{ // keep only values that still fit this board
+  if(!v||!v.w||!v.s)return;
+  const ok=(n,lo)=>Number.isFinite(n)&&n>=lo&&n<=10;
+  C.forEach(c=>{if(ok(v.w[c.id],0))S.w[c.id]=v.w[c.id];O.forEach(o=>{const n=v.s[o.id]?.[c.id];if(ok(n,1))S.s[o.id][c.id]=n})});
+};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const lower=s=>s.charAt(0).toLowerCase()+s.slice(1);
+
+function rank(w){
+  const sum=C.reduce((t,c)=>t+w[c.id],0);
+  if(!sum)return null;
+  return O.map(o=>({o,v:C.reduce((t,c)=>t+w[c.id]*S.s[o.id][c.id],0)/sum})).sort((a,b)=>Math.abs(b.v-a.v)<1e-9?0:b.v-a.v);
+}
+// Nearest slider setting that changes the pick, with the other sliders held still.
+function flip(id,win){
+  const now=S.w[id];
+  for(let d=1;d<=10;d++)for(const at of [now+d,now-d]){
+    if(at<0||at>10)continue;
+    const r=rank({...S.w,[id]:at});
+    if(r&&r[0].o.id!==win)return{at,o:r[0].o};
+  }
+  return null;
+}
+function view(){
+  const r=rank(S.w);
+  if(!r)return null;
+  const [a,b]=r, gap=a.v-b.v, diff=C.map(c=>({c,d:S.w[c.id]*(S.s[a.o.id][c.id]-S.s[b.o.id][c.id])}));
+  const names=f=>diff.filter(f).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).map(x=>lower(x.c.name));
+  return{r,a,b,close:gap<.25,up:names(x=>x.d>0),down:names(x=>x.d<0)};
+}
+const why=v=>v.up.length?`${v.a.o.name} beats ${v.b.o.name} on ${list(v.up)}${v.down.length?` but gives up ${list(v.down)}`:''}.`:`${v.a.o.name} and ${v.b.o.name} score the same on what matters to you.`;
+const weights=()=>{const t=C.reduce((n,c)=>n+S.w[c.id],0);return C.filter(c=>S.w[c.id]).map(c=>`${lower(c.name)} ${Math.round(S.w[c.id]/t*100)}%`).join(', ')};
+
+// One source for the memo, used for both the page and the plain text.
+function memo(v){
+  const {a,b}=v;
+  return{title:a.o.memoTitle,parts:[
+    ['Context',D.context],['Why now',D.complication],
+    ['Options',O.map(o=>`${o.name}: ${o.summary} Trade-off: ${o.tradeoff}`)],
+    ['Recommendation',`${v.close?'This is a close call. We lean toward':'Choose'} ${a.o.name}. ${a.o.case} It scores ${a.v.toFixed(1)} out of 10 against ${b.v.toFixed(1)} for ${b.o.name}, weighting ${weights()}.`],
+    ['Runner-up',`${b.o.name}. ${why(v)}`],
+    ['Risks and how we handle them',a.o.risks.map(x=>`${x.risk}: ${x.mitigation}`)]
+  ],ask:a.o.ask};
+}
+function text(v){
+  const m=memo(v);
+  return [m.title,D.illustrative?'(Example with made-up numbers)':'',...m.parts.map(([h,x])=>h+'\n'+(Array.isArray(x)?x.map(l=>'- '+l).join('\n'):x)),'The ask\n'+m.ask].filter(Boolean).join('\n\n');
+}
+
+function build(){
+  document.title=D.title;
+  $('title').textContent=D.title;
+  $('meta').textContent=[D.reader&&'For '+D.reader,D.deadline&&'Decide '+D.deadline,D.illustrative&&'Example with made-up numbers'].filter(Boolean).join(' · ');
+  $('strips').innerHTML=C.map((c,i)=>`<div class="strip"><label for="w${i}">${esc(c.name)}<output id="o${i}" for="w${i}"></output></label><small>${esc(c.hint)}</small><div class="track"><i id="t${i}" hidden></i><input type="range" id="w${i}" data-w="${esc(c.id)}" min="0" max="10" step="1"></div><small class="flip" id="f${i}"></small></div>`).join('');
+  $('presets').innerHTML=C.map(c=>`<button data-p="${esc(c.id)}">${esc(c.name)} first</button>`).join('')+'<button data-p="=">All equal</button><button data-p="">Reset</button>';
+  $('scores').innerHTML=O.map((o,j)=>`<fieldset id="x${j}"><legend>${esc(o.name)}</legend>${C.map((c,i)=>`<div class="cell"><label for="s${j}-${i}">${esc(c.name)}</label><small>${esc(o.reasons?.[c.id])}</small><input id="s${j}-${i}" type="number" inputmode="numeric" min="1" max="10" data-o="${esc(o.id)}" data-c="${esc(c.id)}"></div>`).join('')}</fieldset>`).join('');
+  $('bars').innerHTML=O.map((o,j)=>`<div class="bar" id="b${j}"><b>${esc(o.name)}</b><span class="num"></span><div><i></i></div></div>`).join('');
+}
+function draw(){
+  const v=view();
+  C.forEach((c,i)=>{
+    const n=S.w[c.id],el=$('w'+i),f=v&&flip(c.id,v.a.o.id);
+    el.value=n;el.style.setProperty('--fill',n*10+'%');$('o'+i).textContent=n+'/10';
+    $('t'+i).hidden=!f;if(f)$('t'+i).style.setProperty('--at',f.at/10);
+    $('f'+i).textContent=!v?'':f?`At ${f.at}, the pick becomes ${f.o.name}.`:'Moving this alone won’t change the pick.';
+  });
+  O.forEach((o,j)=>{
+    const x=v?.r.find(y=>y.o===o),win=!!v&&v.a.o===o;
+    $('b'+j).classList.toggle('win',win);$('x'+j).classList.toggle('win',win);
+    $('b'+j).querySelector('.num').textContent=x?x.v.toFixed(1):'–';
+    $('b'+j).querySelector('i').style.width=(x?x.v*10:0)+'%';
+    C.forEach((c,i)=>{const e=$(`s${j}-${i}`);if(e!==document.activeElement)e.value=S.s[o.id][c.id]});
+  });
+  $('copy').disabled=!v;
+  if(!v){$('read').innerHTML='<div class="big">What matters to you?</div><p>Move at least one slider above zero.</p>';$('memo').innerHTML='<h2>No recommendation yet</h2><p>Move at least one slider above zero and the memo writes itself.</p>';return}
+  $('read').innerHTML=`<p>${v.close?'Too close to call, leaning toward':'Recommended'}</p><div class="big">${esc(v.a.o.name)}</div><div class="score"><span class="num">${v.a.v.toFixed(1)}</span>out of 10</div><p>${esc(why(v))}</p><div class="runner"><p>Runner-up, ${v.b.v.toFixed(1)}</p><b>${esc(v.b.o.name)}</b></div>`;
+  const m=memo(v);
+  $('memo').innerHTML=`<h2>${esc(m.title)}</h2>${m.parts.map(([h,x])=>`<h3>${esc(h)}</h3>${Array.isArray(x)?`<ul>${x.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`}`).join('')}<p class="ask">${esc(m.ask)}</p>`;
+  if(!$('plain').hidden)$('plain').value=text(v);
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const change=()=>{draw();save()};
+addEventListener('input',e=>{
+  const t=e.target.dataset;
+  if(t.w){S.w[t.w]=+e.target.value;change()}
+  if(t.o){const n=Math.round(+e.target.value);if(n>=1&&n<=10){S.s[t.o][t.c]=n;change()}}
+});
+addEventListener('focusout',e=>{if(e.target.dataset?.o)e.target.value=S.s[e.target.dataset.o][e.target.dataset.c]});
+$('presets').addEventListener('click',e=>{
+  const p=e.target.dataset.p;if(p===undefined)return;
+  if(p==='')S=fresh();else C.forEach(c=>S.w[c.id]=p==='='?5:c.id===p?10:3);
+  change();
+});
+$('copy').addEventListener('click',async()=>{
+  const t=text(view());let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch{ok=false}
+  if(!ok){$('plain').hidden=false;$('plain').value=t;$('plain').focus();$('plain').select()}
+  $('copy').textContent=ok?'Copied':'Select and copy below';
+  setTimeout(()=>$('copy').textContent='Copy as plain text',2500);
+});
+build();
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
+draw();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);hot?.ready?.(d=>{load(d);draw()});
+}
+</script>
+</body>
+</html>
