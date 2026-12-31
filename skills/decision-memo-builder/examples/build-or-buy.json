@@ -1,0 +1,61 @@
+{
+  "title": "Should we build or buy our AI help assistant?",
+  "reader": "the leadership team",
+  "deadline": "by Friday",
+  "illustrative": true,
+  "context": "Customers send us 1,200 support tickets a week, and 40% are repeat questions already answered in our help center. First replies take 9 hours on average. An AI assistant could answer the repeat questions straight away.",
+  "complication": "Ticket volume grew 30% in six months while the support team stayed the same size. At this pace we need four more hires by summer.",
+  "criteria": [
+    {"id": "speed", "name": "Speed", "hint": "How soon customers can use it", "weight": 8},
+    {"id": "control", "name": "Control", "hint": "How much we own and can change", "weight": 5},
+    {"id": "cost", "name": "Low cost", "hint": "What we spend over two years", "weight": 4},
+    {"id": "safety", "name": "Low risk", "hint": "How likely it is to work first time", "weight": 5}
+  ],
+  "options": [
+    {
+      "id": "build", "name": "Build it",
+      "summary": "Our engineers build the assistant from scratch.",
+      "tradeoff": "full control, but nine months before launch.",
+      "scores": {"speed": 3, "control": 9, "cost": 4, "safety": 4},
+      "reasons": {"speed": "9 months to launch", "control": "We own all of it", "cost": "$620K over two years", "safety": "First one we have built"},
+      "memoTitle": "Build our own AI help assistant",
+      "case": "It is the only option where we own the data, the roadmap and the customer experience.",
+      "risks": [
+        {"risk": "Launch slips past nine months", "mitigation": "ship one topic, billing, at month four"},
+        {"risk": "Engineers get pulled away", "mitigation": "ring-fence a team of three"},
+        {"risk": "Tickets keep growing meanwhile", "mitigation": "fix the ten most-read help articles now"}
+      ],
+      "ask": "Approve three engineers for nine months by Friday. The engineering lead owns the plan."
+    },
+    {
+      "id": "buy", "name": "Buy it",
+      "summary": "We switch on a ready-made assistant.",
+      "tradeoff": "live in six weeks, but we follow the vendor's roadmap.",
+      "scores": {"speed": 9, "control": 4, "cost": 6, "safety": 7},
+      "reasons": {"speed": "6 weeks to launch", "control": "Vendor sets the roadmap", "cost": "$380K over two years", "safety": "Proven, with a 60-day exit"},
+      "memoTitle": "Buy an AI help assistant and launch in six weeks",
+      "case": "It answers repeat questions about seven months sooner than building, before the summer hiring decision.",
+      "risks": [
+        {"risk": "Wrong answers reach customers", "mitigation": "start with 20 approved topics and hand the rest to a person"},
+        {"risk": "The vendor raises prices", "mitigation": "agree a two-year price cap before signing"},
+        {"risk": "We get locked in", "mitigation": "keep help content in our own system and a 60-day exit clause"}
+      ],
+      "ask": "Approve $380K over two years by Friday. The head of support owns the launch."
+    },
+    {
+      "id": "mix", "name": "Buy and customize",
+      "summary": "We buy the core and build our own workflows on top.",
+      "tradeoff": "more control than buying, but three months to launch and two systems to run.",
+      "scores": {"speed": 7, "control": 7, "cost": 5, "safety": 6},
+      "reasons": {"speed": "3 months to launch", "control": "We own the workflows", "cost": "$460K over two years", "safety": "Proven core, new add-ons"},
+      "memoTitle": "Buy the core of our AI assistant and build the rest",
+      "case": "It launches six months sooner than building, and we still own the workflows customers notice.",
+      "risks": [
+        {"risk": "Custom work grows", "mitigation": "limit the first release to refunds and order status"},
+        {"risk": "Vendor updates break our work", "mitigation": "use only the vendor's supported connections"},
+        {"risk": "Nobody owns the whole thing", "mitigation": "name one product owner before signing"}
+      ],
+      "ask": "Approve $460K over two years and one engineer by Friday. The product lead owns the launch."
+    }
+  ]
+}
