@@ -107,7 +107,7 @@ def scene_title():
     tw = bbox[2] - bbox[0]
     d.text(((W - tw) // 2, y), title, font=f_big, fill=NAVY)
 
-    sub = "Pickleball  ·  Tennis  ·  Running"
+    sub = "Pickleball  ·  Tennis  ·  Running  (illustrative numbers)"
     bbox = d.textbbox((0, 0), sub, font=f_sub)
     sw = bbox[2] - bbox[0]
     d.text(((W - sw) // 2, y + 110), sub, font=f_sub, fill=DARK_GREY)
@@ -180,7 +180,7 @@ def scene_storyline():
 
     d.text((60, 40), "Step 2 · Storyline (every line = a slide)", font=f_step, fill=HIGHLIGHT)
     _draw_text(d, 60, 70,
-               "8 claim-shaped slide titles", f_title, NAVY)
+               "8 claim-shaped slide titles (illustrative numbers)", f_title, NAVY)
 
     lines = [
         "1.  Adults at 30+ start 2.4 sports per decade — they stick with 0.4.",
@@ -260,7 +260,7 @@ def scene_chart_competence():
     # Y label
     d.text((60, 230), "Hours of practice to feel competent", font=f_axis, fill=DARK_GREY)
     # Source
-    d.text((60, chart_bot + 60), "Source: synthesis of 14 beginner-onboarding studies; team analysis",
+    d.text((60, chart_bot + 60), "Illustrative data, not research",
            font=f_src, fill=SOURCE_GREY)
 
     _draw_caption_strip(d)
@@ -279,7 +279,7 @@ def scene_chart_cost():
 
     d.text((60, 40), "Step 3 · Charts", font=f_step, fill=HIGHLIGHT)
     _draw_text(d, 60, 70,
-               "Pickleball's Year-1 all-in cost: $450 — gear + drop-in fees, not lessons.",
+               "Pickleball's Year-1 all-in cost: $450 — league and court fees are 60% of it.",
                f_title, NAVY, max_width=W - 120)
 
     # Waterfall data: bases + heights
@@ -336,7 +336,7 @@ def scene_chart_cost():
 
     d.text((60, 200), "Annual cost, USD", font=f_axis, fill=DARK_GREY)
     d.text((60, chart_bot + 60),
-           "Source: 12 US metro pickleball clubs + rec-center lesson rates; team analysis",
+           "Illustrative data, not research",
            font=f_src, fill=SOURCE_GREY)
 
     _draw_caption_strip(d)
@@ -365,7 +365,7 @@ def scene_deck_recommendation():
     reasons = [
         "1.  Time-to-fun: ~6 hours, vs. 40 for tennis.",
         "2.  Injury rate: ~half of tennis; no compounding joint wear.",
-        "3.  Social access: 60% of US courts run beginner-friendly drop-in.",
+        "3.  Social access: 60% of courts run beginner-friendly drop-in.",
     ]
     y = 400
     for r in reasons:
@@ -373,7 +373,7 @@ def scene_deck_recommendation():
         y += 40
 
     d.text((60, 620),
-           "8 slides · 3 native editable charts · built in one workflow",
+           "Illustrative numbers · 8 slides · 3 native editable charts · built in one workflow",
            font=f_bottom, fill=DARK_GREY)
 
     _draw_caption_strip(d)
@@ -393,10 +393,10 @@ def scene_outro():
                f_big, NAVY, max_width=W - 120)
 
     _draw_text(d, 60, 320,
-               "13 skills: Issue Tree, Synthesis, Hypothesis Tree, Stakeholder Map, "
+               "16 skills: Issue Tree, Synthesis, Hypothesis Tree, Stakeholder Map, "
                "Top-Down Memo, Workshop Designer, Decision Memo, Storyline, "
                "Charts, Deck Pipeline, McKinsey Critic, Prioritization, "
-               "AI Use-Case Scorer.",
+               "AI Use-Case Scorer, SCPR, Data Insights, Meeting Prep Kit.",
                f_mid, DARK_GREY, max_width=W - 120, line_spacing=10)
 
     d.text((60, 540), "github.com/sruthir28/enterprise-ai-skills",

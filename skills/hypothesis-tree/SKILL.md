@@ -80,14 +80,14 @@ If the user can't articulate a Day-1 answer, push back. Even a weak guess beats 
 
 ## Worked example
 
-**Governing question:** Should we enter the European SMB market in FY26?
+**Governing question:** Should we enter the European SMB market in FY27?
 
-**Day-1 Hypothesis:** Yes — launch in UK and Germany only, via product-led growth (not sales), starting Q3 FY26. Skip France and Southern Europe in year one.
+**Day-1 Hypothesis:** Yes — launch in UK and Germany only, via product-led growth (not sales), starting Q3 FY27. Skip France and Southern Europe in year one.
 
 **Tree:**
 
 ```
-TOP: Launch UK + DE SMB via PLG in Q3 FY26 (skip France / S. Europe year 1)
+TOP: Launch UK + DE SMB via PLG in Q3 FY27 (skip France / S. Europe year 1)
 │
 ├─ SUB-1: There is real SMB demand in UK + DE  [conviction: High]
 │  └─ Test: Pull search volume for our top 5 product terms in UK + DE via SEMrush.
@@ -109,7 +109,7 @@ PRIORITY: Run Sub-2 first (lowest conviction, highest stakes). 2 weeks, $10K. If
 the whole top hypothesis flips to "enter via partner-led sales or don't enter."
 
 OVERALL KILL-CRITERION: If Sub-2 fails AND we can't articulate a sales-led model with <12-month
-payback, abandon FY26 entry and revisit FY27 with a partnerships path.
+payback, abandon FY27 entry and revisit FY28 with a partnerships path.
 ```
 
 Note how this works: 6 weeks of work become 2 weeks of work, because Sub-2 is the load-bearing assumption. If it fails, you stop — no point testing Subs 1 and 3.

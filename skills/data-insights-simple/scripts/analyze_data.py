@@ -7,37 +7,43 @@ import numpy as np
 from pathlib import Path
 import sys
 
+def is_text(series):
+    """True for text columns, on pandas 2 (object) and pandas 3 (str)."""
+    return (
+        pd.api.types.is_object_dtype(series)
+        or pd.api.types.is_string_dtype(series)
+        or isinstance(series.dtype, pd.CategoricalDtype)
+    )
+
+def to_number(series, symbol):
+    """Strip a symbol and commas. Return None if any value is not a number."""
+    text = series.astype("string").str.strip()
+    text = text.mask(text == "")
+    if not text.str.contains(symbol, regex=False).any():
+        return None
+    stripped = text.str.replace(symbol, "", regex=False).str.replace(",", "", regex=False)
+    numbers = pd.to_numeric(stripped.str.strip(), errors="coerce")
+    if (numbers.isna() & text.notna()).any():
+        return None  # mixed text such as "10% up": leave the column alone
+    return numbers.astype(float)
+
 def clean_data(df):
     """Basic data cleaning"""
     # Remove duplicates
-    df = df.drop_duplicates()
+    df = df.drop_duplicates().copy()
     
-    # Identify potential date columns to skip
-    date_cols = [col for col in df.columns if 'date' in col.lower() or 'time' in col.lower()]
-    
-    # Convert string percentages to numbers
-    for col in df.select_dtypes(include=['object']).columns:
-        if col in date_cols:
+    for col in df.columns:
+        if 'date' in col.lower() or 'time' in col.lower() or not is_text(df[col]):
             continue
-        if df[col].astype(str).str.contains('%').any():
-            df[col] = df[col].str.replace('%', '').astype(float) / 100
-    
-    # Convert currency strings to numbers
-    for col in df.select_dtypes(include=['object']).columns:
-        if col in date_cols:
-            continue
-        if df[col].astype(str).str.contains('$', regex=False).any():
-            try:
-                df[col] = df[col].str.replace('$', '').str.replace(',', '').astype(float)
-            except:
-                pass  # Skip if conversion fails
-    
-    # Strip whitespace
-    for col in df.select_dtypes(include=['object']).columns:
-        try:
-            df[col] = df[col].str.strip()
-        except:
-            pass
+        percent = to_number(df[col], '%')
+        currency = to_number(df[col], '$') if percent is None else None
+        if percent is not None:
+            df[col] = percent / 100
+        elif currency is not None:
+            df[col] = currency
+        else:
+            # Strip whitespace, leaving non-text values as they are
+            df[col] = df[col].map(lambda v: v.strip() if isinstance(v, str) else v)
     
     return df
 
@@ -136,7 +142,7 @@ def analyze_data(df):
     # 4. COMPARE SEGMENTS
     categorical_cols = []
     for col in df.columns:
-        if df[col].dtype == 'object' or df[col].dtype.name == 'category':
+        if is_text(df[col]):
             unique_count = df[col].nunique()
             # Skip date/time columns
             if 'date' in col.lower() or 'time' in col.lower() or 'week' in col.lower() or 'month' in col.lower():

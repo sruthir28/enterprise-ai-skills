@@ -1,6 +1,6 @@
 # Data Insights (Simple)
 
-Analyze any data and get 5 key questions answered in plain English.
+Analyze any data and get 7 key questions answered in plain English.
 
 ## What it does
 
@@ -8,7 +8,9 @@ Analyze any data and get 5 key questions answered in plain English.
 → Trending up or down?
 → Any unusual changes?
 → Best/worst segments?
-→ Key numbers (avg, total)
+→ Top and bottom performers?
+→ What's typical (average)?
+→ What's the total?
 
 Clean Excel output ready to share.
 

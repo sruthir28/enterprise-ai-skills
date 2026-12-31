@@ -1,6 +1,8 @@
 # Prompts: replicate this end-to-end
 
-Copy these into Claude (or any LLM with these skills loaded) to reproduce the workflow. The skills referenced are in this repo — clone first so they auto-load in Claude Code, or paste the relevant `SKILL.md` contents as context for other LLMs.
+> **Illustrative example.** The numbers are made up to show the method. They are not research, so don't cite them or pick a sport from them.
+
+Copy these into Claude (or any LLM with these skills loaded) to reproduce the workflow. The skills referenced are in this repo — [install the plugin](../../README.md#install) first, or paste the relevant `SKILL.md` contents as context for other LLMs.
 
 ---
 
@@ -27,7 +29,8 @@ branch to test first and why.
 Use the storyline-builder skill.
 
 Take the issue tree from step 1 and produce an 8-slide storyline. Every
-slide title must be a claim with a specific number, not a topic. Group
+slide title must be a claim with a specific number, not a topic. Mark any number you
+can't source as illustrative. Group
 into Situation / Complication / Resolution. The final slide must be
 the recommendation in one sentence.
 
@@ -53,6 +56,8 @@ Generate three charts for the slides that need them:
 
 3. Stacked column over time: weekly time mix (lessons / play / travel)
    for pickleball, by quarter, across Year 1.
+
+Source line on every chart: "Illustrative data".
 
 Output: native python-pptx chart objects (editable inside PowerPoint).
 ```

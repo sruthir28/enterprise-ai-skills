@@ -107,20 +107,20 @@ ARGUMENT 3: [Headline claim]
 
 ---
 
-## Worked example 1: Memo to CEO on potential acquisition
+## Worked example 1: Memo to CEO on potential acquisition (illustrative)
 
 **LEAD:** We should not acquire Vega Labs. Their tech is real but the cultural fit and price preclude a deal that creates value.
 
 **(If we want to revisit in 6 months at a 40% lower valuation and after their senior team has stabilized, the math could work — happy to set that revisit on the calendar.)**
 
 **ARGUMENT 1: The price ($380M) is 2.4x what the asset is worth on a standalone basis.**
-- Vega's TTM ARR is $22M growing 45% — implied 17x ARR multiple at ask vs. 7x median for our peer group (Q1 2026 SaaS comps, KeyBanc).
+- Vega's TTM ARR is $22M growing 45% — implied 17x ARR multiple at ask vs. 7x median for our peer group (latest-quarter SaaS comps).
 - DCF at our cost of capital (12%) and the founders' own projections (which we discount 30%) supports $160M.
 - No realistic synergy story closes the $220M gap. Closest is cross-sell to our 4,200 customers; sensitivity says max $35M NPV.
 
 **ARGUMENT 2: 60% of their senior eng team is at <12-month vest cliff and is the actual asset.**
-- 7 of 12 senior engineers vest between Q3 FY26 and Q1 FY27.
-- Two of the three named co-founders have publicly stated (podcasts, Q4 2025) that they want to "do another zero-to-one."
+- 7 of 12 senior engineers vest between Q3 this year and Q1 next year.
+- Two of the three named co-founders have publicly stated (podcasts, last quarter) that they want to "do another zero-to-one."
 - Acquirer history: 4 of the last 5 startups acquired by similar companies in our space lost >50% of senior eng within 18 months.
 
 **ARGUMENT 3: The integration risk is concentrated in the part of our stack we cannot afford to break.**

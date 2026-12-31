@@ -2,6 +2,8 @@
 
 Built with the [storyline-builder](../../skills/storyline-builder/SKILL.md) skill.
 
+> **Illustrative example.** The numbers are made up to show the method. They are not research, so don't cite them or pick a sport from them.
+
 Each line below is one slide. Every title is a claim, not a topic. The reader should be able to scan only the titles and walk away with the recommendation.
 
 ---
