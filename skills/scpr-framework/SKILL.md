@@ -42,29 +42,29 @@ A structured approach to problem-solving and executive communication used in man
 - Problem statement must be answerable
 - Recommendations must be actionable
 
-## Example: Tech Startup Product Pivot
+## Example: Tech Startup Product Pivot (illustrative)
 
 **Situation**
 Series B SaaS startup with $15M ARR selling project management software to creative agencies and marketing firms. Product focuses on task management, resource allocation, and client collaboration. 200 agency customers with average contract size $75K. Historically strong product-market fit with 25% YoY growth and 90% gross retention.
 
 **Complication**
-AI-powered tools like ChatGPT, Notion AI, and Claude emerging as workflow automation alternatives. Customer usage metrics declining 15% over last 6 months. Exit interviews reveal agencies using AI for project briefs, status updates, and resource planning - core features of current product. Three enterprise deals ($500K pipeline) paused citing "evaluating AI-first solutions."
+AI-powered tools like ChatGPT, Notion AI, and Claude are becoming as workflow automation alternatives. Customer usage metrics declining 15% over last 6 months. Exit interviews reveal agencies using AI for project briefs, status updates, and resource planning - core features of current product. Three enterprise deals ($500K pipeline) paused citing "evaluating AI-first solutions."
 
 **Problem**
 How should we reposition the product and business model to return to 25%+ growth within 12 months while competing against general-purpose AI tools?
 
 **Recommendations**
-1. **Product**: Launch AI-native workflow engine by Q2 2025
+1. **Product**: Launch AI-native workflow engine within 6 months
    - Integrate LLM for automated project scoping and task breakdown
    - AI-powered resource matching based on skills and availability
    - Differentiate on agency-specific context (brand guidelines, client history, creative workflows)
 
-2. **Positioning**: Shift from "project management" to "AI-augmented agency operations" by Q1 2025
+2. **Positioning**: Shift from "project management" to "AI-augmented agency operations" within 3 months
    - Rebrand messaging around AI that understands agency workflows
    - Emphasize integration advantages over general tools
    - Target gap: ChatGPT lacks agency-specific memory and processes
 
-3. **Pricing**: Introduce usage-based AI tier by Q2 2025
+3. **Pricing**: Introduce usage-based AI tier within 6 months
    - Base platform remains flat fee ($75K)
    - AI features charged per automation/generation
    - Capture value from high-usage customers, protect downside

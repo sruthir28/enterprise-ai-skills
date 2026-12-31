@@ -88,7 +88,7 @@ def _cover_slide(prs):
     tb2 = slide.shapes.add_textbox(Inches(1.0), Inches(4.1), Inches(11.3), Inches(1.0))
     p2 = tb2.text_frame.paragraphs[0]
     r2 = p2.add_run()
-    r2.text = "A 5-year stickiness analysis: pickleball vs. tennis vs. running"
+    r2.text = "Worked example with illustrative numbers: pickleball vs. tennis vs. running"
     r2.font.name = FONT_NAME
     r2.font.size = Pt(20)
     r2.font.color.rgb = DARK_GREY
@@ -120,7 +120,7 @@ def _slide_situation_1(prs):
             "•  This deck compares the three sports most over-30s default to: pickleball, tennis, running.",
         ],
     )
-    _add_source(slide, "Synthesis of Statista 'adult recreational sport participation' 2020–24; team analysis")
+    _add_source(slide, "Illustrative data, not research")
     return slide
 
 
@@ -133,14 +133,14 @@ def _slide_situation_2(prs):
     _add_body(
         slide,
         [
-            "•  Pickleball — fastest-growing US sport since 2020; >36M players in 2023.",
+            "•  Pickleball — small court, short learning curve, played mostly as doubles.",
             "•  Tennis — established infrastructure, deepest skill ceiling, highest cultural cachet.",
             "•  Running — zero coordination barrier, no partner needed, the default 'I should exercise' answer.",
             "",
             "Excluded: team sports (logistically heavy to start), cycling (gear cost dominates), swimming (facility access).",
         ],
     )
-    _add_source(slide, "USA Pickleball 2023 Growth Report; USTA participation data; team analysis")
+    _add_source(slide, "General knowledge; no figures cited")
     return slide
 
 
@@ -155,7 +155,7 @@ def _slide_competence(prs):
         highlight_index=0,
         callout="6 hours\nto enjoyable play",
         y_label="Hours of practice to reach 'I'm having fun, not grinding'",
-        source="Synthesis of 14 beginner-onboarding studies (2018–24); team analysis",
+        source="Illustrative data, not research",
     )
     return slide
 
@@ -170,13 +170,13 @@ def _slide_injury(prs):
         slide,
         [
             "•  Tennis — high lateral loading, single-side rotation; rotator-cuff and lower-back injuries are the typical 5-year cost.",
-            "•  Running — low acute risk, high cumulative; meta-studies show 30–45% of consistent runners hit a multi-month injury by year 3.",
+            "•  Running — low acute risk, high cumulative; overuse injuries build up over the years.",
             "•  Pickleball — lateral movement is real but compressed (smaller court); most injuries are soft-tissue and resolve in <2 weeks.",
             "",
             "Implication: a sport with 2x injury frequency doesn't mean 2x intensity. It means 2x weeks off, and weeks off are where habits die.",
         ],
     )
-    _add_source(slide, "Meta-analysis: BMJ Open Sport & Exercise Medicine 2022; American Journal of Sports Medicine 2023")
+    _add_source(slide, "Illustrative data, not research")
     return slide
 
 
@@ -185,12 +185,12 @@ def _slide_cost(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_waterfall(
         slide,
-        title="Pickleball's all-in Year-1 cost is ~$450 — driven by drop-in fees and a single starter kit, not lessons.",
+        title="Pickleball's all-in Year-1 cost is ~$450 — league and court fees are 60% of it.",
         labels=["Year-0 cost", "Starter kit", "4 group lessons", "League fees", "Drop-in court time", "Year-1 cost"],
         values=[0, 60, 120, 150, 120, 450],
         kinds=["start", "pos", "pos", "pos", "pos", "total"],
         y_label="Annual cost, USD",
-        source="Survey of 12 US metro pickleball clubs; group lesson rates from local rec centers; team analysis",
+        source="Illustrative data, not research",
     )
     return slide
 
@@ -200,7 +200,7 @@ def _slide_social(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_stacked_bar_over_time(
         slide,
-        title="Social density wins long-term: by Q4, 70% of weekly time is play, not lessons.",
+        title="Social density wins long-term: by Q4, 80% of weekly time is play, not lessons.",
         categories=["Q1", "Q2", "Q3", "Q4"],
         series=[
             ("Lessons / drills", [2.0, 1.5, 0.5, 0.5]),
@@ -209,7 +209,7 @@ def _slide_social(prs):
         ],
         highlight_series="Open play",
         y_label="Hours per week, by activity type",
-        source="Sample week-tracker from 8 first-year pickleball players in 3 US metros; team analysis",
+        source="Illustrative data, not research",
     )
     return slide
 
@@ -263,11 +263,11 @@ def _slide_recommendation(prs):
         [
             "1.  Time-to-fun: ~6 hours, vs. 40 for tennis. You'll cross the dropout cliff in week 2.",
             "2.  Sustainability: ~half the post-35 injury rate of tennis; no compounding joint wear like running.",
-            "3.  Social access: 60% of US pickleball courts run beginner-friendly drop-in sessions.",
+            "3.  Social access: 60% of pickleball courts run beginner-friendly drop-in sessions.",
         ],
         top=Inches(4.2),
     )
-    _add_source(slide, "Team analysis; see slides 3–6 for backing data")
+    _add_source(slide, "Illustrative data from slides 3–6, not research")
     return slide
 
 

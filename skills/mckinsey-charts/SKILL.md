@@ -20,7 +20,7 @@ Drop-in chart builders for python-pptx. Charts are inserted as **native PowerPoi
 - **Title is a claim, not a label.** "RTD market will hit $42.5B by 2028" beats "Market Size."
 - **One highlight color, everything else grey.** McKinsey decks don't rainbow. The chart points at one thing.
 - **No gridlines, no chart border, no legend unless multi-series.** Less ink → more signal.
-- **Source line at the bottom in light grey italic.** Always include it.
+- **Source line at the bottom in light grey italic.** Always include it. Never invent a source: if the numbers are made up or estimated, write "Illustrative data" or "Team estimate".
 - **Single font (Inter) at consistent sizes.** Title 20pt, axis 10pt, source 9pt.
 
 ## How to use
@@ -44,7 +44,7 @@ add_bar_callout(
     highlight_index=5,        # which bar to highlight (last one here)
     callout="$42.5B\n2028 TAM",
     y_label="USD, billions",
-    source="Euromonitor 2025; Mintel; team analysis",
+    source="Illustrative data",
 )
 
 prs.save("output.pptx")
@@ -55,7 +55,7 @@ Same pattern for the other two:
 ```python
 add_stacked_bar_over_time(
     slide,
-    title="Enterprise segment now drives 62% of revenue, up from 18% in 2021",
+    title="Enterprise segment now drives 62% of revenue, up from 17% in 2021",
     categories=["2021", "2022", "2023", "2024", "2025"],
     series=[
         ("SMB",        [12, 14, 15, 16, 18]),
@@ -64,7 +64,7 @@ add_stacked_bar_over_time(
     ],
     highlight_series="Enterprise",
     y_label="Revenue, $M",
-    source="Internal financials; FY21–FY25",
+    source="Illustrative data",
 )
 
 add_waterfall(
@@ -74,7 +74,7 @@ add_waterfall(
     values=[80.0,    24.0,        12.0,        -8.0,     4.0,      112.0],
     kinds=["start",  "pos",       "pos",       "neg",    "pos",    "total"],
     y_label="Revenue, $M",
-    source="Internal financials; FY24–FY25",
+    source="Illustrative data",
 )
 ```
 

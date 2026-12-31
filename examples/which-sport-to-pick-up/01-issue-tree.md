@@ -2,6 +2,8 @@
 
 Built with the [issue-tree-builder](../../skills/issue-tree-builder/SKILL.md) skill.
 
+> **Illustrative example.** The numbers are made up to show the method. They are not research, so don't cite them or pick a sport from them.
+
 ---
 
 ## Governing question

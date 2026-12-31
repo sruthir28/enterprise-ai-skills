@@ -24,14 +24,14 @@ def main():
         highlight_index=5,
         callout="$42.5B\n2028 TAM",
         y_label="USD, billions",
-        source="Euromonitor 2025; Mintel; team analysis",
+        source="Illustrative data",
     )
 
     # ---- Slide 2: Stacked revenue mix over time ----
     slide = prs.slides.add_slide(blank)
     add_stacked_bar_over_time(
         slide,
-        title="Enterprise segment now drives 62% of revenue, up from 18% in 2021",
+        title="Enterprise segment now drives 62% of revenue, up from 17% in 2021",
         categories=["FY21", "FY22", "FY23", "FY24", "FY25"],
         series=[
             ("SMB",        [12, 14, 15, 16, 18]),
@@ -40,7 +40,7 @@ def main():
         ],
         highlight_series="Enterprise",
         y_label="Revenue, $M",
-        source="Internal financials; FY21–FY25",
+        source="Illustrative data",
     )
 
     # ---- Slide 3: Revenue waterfall ----
@@ -52,7 +52,7 @@ def main():
         values=[80.0,     24.0,         12.0,        -8.0,    4.0,     112.0],
         kinds=["start",   "pos",        "pos",       "neg",   "pos",   "total"],
         y_label="Revenue, $M",
-        source="Internal financials; FY24–FY25",
+        source="Illustrative data",
     )
 
     prs.save(OUT)
