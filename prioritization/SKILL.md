@@ -1,3 +1,8 @@
+---
+name: prioritization
+description: Score and rank features, initiatives, and tasks with proven prioritization frameworks (RICE, Impact/Effort, Value/Complexity) and return a clean table you can share with stakeholders. Use when a product manager or team must choose what to build next, compare competing options, or defend a roadmap order.
+---
+
 # PM Prioritization Framework
 
 A comprehensive prioritization skill for product managers to evaluate features, initiatives, and tasks using proven frameworks.
