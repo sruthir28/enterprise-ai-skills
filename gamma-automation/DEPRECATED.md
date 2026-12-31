@@ -3,9 +3,9 @@
 This folder is preserved for reference but is no longer the recommended path for generating decks from a storyline.
 
 **Use instead:**
-- [deck-pipeline](../deck-pipeline/SKILL.md) — the 4-agent strategist → builder → critic → fixer flow
-- [mckinsey-charts](../mckinsey-charts/SKILL.md) — native python-pptx charts (editable inside PowerPoint, no third-party API)
-- [storyline-builder](../storyline-builder/SKILL.md) — the storyline structure that feeds the pipeline
+- [deck-pipeline](../skills/deck-pipeline/SKILL.md) — the 4-agent strategist → builder → critic → fixer flow
+- [mckinsey-charts](../skills/mckinsey-charts/SKILL.md) — native python-pptx charts (editable inside PowerPoint, no third-party API)
+- [storyline-builder](../skills/storyline-builder/SKILL.md) — the storyline structure that feeds the pipeline
 
 ## Why this path was retired
 

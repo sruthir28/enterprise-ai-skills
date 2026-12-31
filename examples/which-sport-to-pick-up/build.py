@@ -12,7 +12,7 @@ from pathlib import Path
 
 # Make the mckinsey-charts module importable
 REPO_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO_ROOT / "mckinsey-charts"))
+sys.path.insert(0, str(REPO_ROOT / "skills" / "mckinsey-charts"))
 
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor

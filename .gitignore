@@ -6,7 +6,7 @@ __pycache__/
 .venv/
 
 # build artifacts from test scripts
-mckinsey-charts/test_output.pptx
+skills/mckinsey-charts/test_output.pptx
 
 # GIF source frames — only the assembled hero.gif is tracked
 assets/_gif_frames/

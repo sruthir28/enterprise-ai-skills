@@ -67,6 +67,8 @@ Topic
 - **[mckinsey-charts](../mckinsey-charts/SKILL.md)** for native editable charts — bar+callout for single-number stories, stacked column for mix over time, waterfall for bridges. The audience can right-click → Edit Data inside PowerPoint. Use this instead of pasting chart images.
 - **python-pptx** for native text, tables, and layout. No screenshots, no image-based content — everything stays editable.
 
+> **Install note:** This skill also uses `mckinsey-charts` and `mckinsey-critic`. Install the whole plugin, not only this skill.
+
 **Tips for the Builder:**
 - Stat callout boxes work well for key numbers (large font, contrasting color)
 - Comparison tables > bullet lists when presenting options

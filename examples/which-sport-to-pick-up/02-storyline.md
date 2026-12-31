@@ -1,6 +1,6 @@
 # Storyline: Which sport should I pick up?
 
-Built with the [storyline-builder](../../storyline-builder/SKILL.md) skill.
+Built with the [storyline-builder](../../skills/storyline-builder/SKILL.md) skill.
 
 Each line below is one slide. Every title is a claim, not a topic. The reader should be able to scan only the titles and walk away with the recommendation.
 
